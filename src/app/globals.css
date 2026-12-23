@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050609;
+  --color-neon: #81ff28;
+  --color-lime: #81ff28;
+  --color-charcoal: #121418;
+  --color-graphite: #262a2d;
+  --color-paper: #ffffff;
+  --color-offwhite: #f2f2f2;
+  --color-coolgray: #d9d9d9;
+  --color-mute: #adadad;
+  --color-dim: #6e6e6e;
+  --color-line: #4a4a4a;
+  --color-signal: #f94137;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background-color: #050609;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #050609;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #81ff28;
+    color: #050609;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #81ff28;
+    outline-offset: 2px;
+  }
+}
+
+/* Vertical editorial typography presets matching vertical.framer.media */
+@utility v-display {
+  font-family: var(--font-sans);
+  font-size: clamp(2.9rem, 6.25vw, 5.625rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+@utility v-section {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4.86vw, 4.375rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+@utility v-statement {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 4.02vw, 3.625rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility v-h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+@utility v-h4 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.78vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility v-card-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.94vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.05em;
+}
+
+@utility v-mono {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility v-mono-xs {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility v-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+  font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+}
+
+@utility v-nav {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Signature Vertical Tick-Mark Rulers */
+.tick-ruler-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0px,
+    currentColor 1px,
+    transparent 1px,
+    transparent 7px
+  );
+  background-size: 100% 7px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.tick-ruler-v-dense {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0px,
+    currentColor 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.tick-ruler-h {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0px,
+    currentColor 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Scanline subtle overlay matching Exhibition sheet */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(5, 6, 9, 0.08) 0px,
+    rgba(5, 6, 9, 0.08) 1px,
+    transparent 1px,
+    transparent 9.5px
+  );
+  pointer-events: none;
+}
+
+/* Subtle dark grain over #050609 surfaces */
+.grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ~6.9 deg/s clockwise rotation matching vertical.framer.media */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 52s linear infinite;
+}
+
+/* Flashing dot matching vertical.framer.media (1.0 -> 0.1) */
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+.pulse-dot {
+  animation: pulseDot 0.92s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spin-slow,
+  .pulse-dot {
+    animation: none;
+  }
+}
