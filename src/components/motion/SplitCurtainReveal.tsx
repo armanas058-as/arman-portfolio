@@ -43,8 +43,8 @@ export function SplitCurtainReveal({
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: rootRef.current,
-              start: "top 82%",
-              end: scrub ? "top 25%" : undefined,
+              start: scrub ? "top 92%" : "top 95%",
+              end: scrub ? "top 30%" : undefined,
               scrub: scrub ? 0.8 : false,
               toggleActions: scrub ? undefined : "play none none none",
             },
@@ -53,19 +53,19 @@ export function SplitCurtainReveal({
           tl.fromTo(
             ".curtain-l",
             { scaleY: 1 },
-            { scaleY: 0, duration: 0.9, ease: "power3.inOut", transformOrigin: "center bottom" },
+            { scaleY: 0, duration: 0.65, ease: "power3.out", transformOrigin: "center bottom" },
             0,
           )
             .fromTo(
               ".curtain-r",
               { scaleY: 1 },
-              { scaleY: 0, duration: 0.9, ease: "power3.inOut", transformOrigin: "center top" },
+              { scaleY: 0, duration: 0.65, ease: "power3.out", transformOrigin: "center top" },
               0,
             )
             .fromTo(
               ".curtain-media",
-              { scale: 1.12 },
-              { scale: 1, duration: 1.1, ease: "power3.out" },
+              { scale: 1.1 },
+              { scale: 1, duration: 0.85, ease: "power3.out" },
               0,
             );
         },

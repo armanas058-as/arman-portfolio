@@ -330,7 +330,15 @@ export function HomeVertical() {
         },
       );
 
-      return () => mm.revert();
+      let alive = true;
+      document.fonts?.ready.then(() => {
+        if (alive) ScrollTrigger.refresh();
+      });
+
+      return () => {
+        alive = false;
+        mm.revert();
+      };
     },
     { scope: containerRef },
   );
@@ -509,6 +517,7 @@ export function HomeVertical() {
                       src={item.src}
                       alt={item.caption}
                       fill
+                      loading="eager"
                       sizes="(min-width: 768px) 30vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
                     />
@@ -747,6 +756,7 @@ export function HomeVertical() {
                 src={src}
                 alt={`Timbercraft brand guideline spread ${i + 1}`}
                 fill
+                loading="eager"
                 sizes="(min-width: 1200px) 40vw, 100vw"
                 className="object-cover"
               />
